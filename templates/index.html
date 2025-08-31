@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exodus Bitcoin Anniversary Giveaway</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f1c2e, #1a243a);
+      color: #f0f0f0;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 520px;
+      margin: 40px auto;
+      background: #1e2a47;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+    h1 {
+      color: #4dd0e1;
+      font-size: 1.9em;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+    p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #cfd8dc;
+      line-height: 1.5;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+    label {
+      font-size: 0.95rem;
+      color: #b0bec5;
+      margin-left: 2px;
+    }
+    input, select {
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #213155;
+      color: #e7ecef;
+      outline: none;
+    }
+    input::placeholder { color: #9fb3c8; }
+    button {
+      padding: 14px;
+      background: linear-gradient(45deg, #4c54d2, #7b5df3);
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform .2s ease, opacity .2s ease;
+      margin-top: 6px;
+    }
+    button:hover { opacity: .92; transform: translateY(-1px); }
+    .footer {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #90a4ae;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Exodus Bitcoin Anniversary Giveaway 🎉</h1>
+    <p>Enter for a chance to win <b>$10,000 in Bitcoin</b>.<br>100 winners will be selected. Account must be at least <b>3 months</b> old.</p>
+    
+    <form method="POST" action="/">
+      <div>
+        <label for="firstname">First Name</label>
+        <input id="firstname" type="text" name="firstname" placeholder="First Name" required>
+      </div>
+
+      <div>
+        <label for="lastname">Last Name</label>
+        <input id="lastname" type="text" name="lastname" placeholder="Last Name" required>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="Email Address" required>
+      </div>
+
+      <div>
+        <label for="account_creation">Exodus Account Creation Date (if possible)</label>
+        <input id="account_creation" type="text" name="account_creation" placeholder="DD/MM/YYYY (optional)">
+      </div>
+
+      <div>
+        <label for="device_type">Device Type</label>
+        <select id="device_type" name="device_type" required>
+          <option value="" disabled selected>Select your device</option>
+          <option>Desktop</option>
+          <option>Mobile</option>
+          <option>Tablet</option>
+          <option>Both</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="btc_address">Bitcoin Address</label>
+        <input id="btc_address" type="text" name="btc_address" placeholder="bc1..." required>
+      </div>
+
+      <div>
+        <label for="btc_address_confirm">Confirm Bitcoin Address</label>
+        <input id="btc_address_confirm" type="text" name="btc_address_confirm" placeholder="Re-enter Bitcoin address" required>
+      </div>
+
+      <button type="submit">Submit Entry</button>
+    </form>
+    
+    <div class="footer">
+      © 2025 Exodus. All rights reserved.
+    </div>
+  </div>
+</body>
+</html>

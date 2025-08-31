@@ -1,0 +1,98 @@
+from flask import Flask, render_template_string, request, redirect
+import sqlite3
+from datetime import datetime
+
+app = Flask(__name__)
+
+# --- Create DB SQLite ---
+conn = sqlite3.connect("participants.db", check_same_thread=False)
+cursor = conn.cursor()
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS participants (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT,
+    lastname TEXT,
+    firstname TEXT,
+    account_date TEXT,
+    device TEXT,
+    btc_address TEXT,
+    btc_address_confirm TEXT,
+    registration_date TEXT
+)
+""")
+conn.commit()
+
+# --- HTML with form (ENGLISH VERSION) ---
+page_html = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exodus Bitcoin Anniversary Giveaway</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0F1C2E; color: white; text-align: center; padding: 30px; }
+    .card { background: #16263F; border-radius: 15px; padding: 25px; max-width: 600px; margin: auto; }
+    input, select { width: 90%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none; }
+    button { padding: 12px 20px; background: linear-gradient(90deg,#5A67D8,#3182CE); color: white; border: none; border-radius: 10px; cursor: pointer; }
+    button:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <h1>🎉 Bitcoin Anniversary Giveaway 🎉</h1>
+  <div class="card">
+    <p><b>100 lucky winners</b> will each receive <b>$10,000 in Bitcoin</b> 🎁</p>
+    <p>To enter, please fill in your details below. Your Exodus account must be at least <b>3 months old</b>.</p>
+    <form method="POST">
+      <input type="email" name="email" placeholder="Your Email" required><br>
+      <input type="text" name="lastname" placeholder="Last Name" required><br>
+      <input type="text" name="firstname" placeholder="First Name" required><br>
+      <input type="text" name="account_date" placeholder="Exodus Account Creation Date (DD/MM/YYYY)" required><br>
+      <select name="device" required>
+        <option value="">-- Select your device --</option>
+        <option>Mobile</option>
+        <option>Desktop</option>
+      </select><br>
+      <input type="text" name="btc_address" placeholder="Bitcoin Address" required><br>
+      <input type="text" name="btc_address_confirm" placeholder="Confirm Bitcoin Address" required><br>
+      <button type="submit">Enter Giveaway</button>
+    </form>
+  </div>
+</body>
+</html>
+"""
+
+# --- Confirmation message (ENGLISH VERSION) ---
+confirmation_html = """
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Thank you</title></head>
+<body style="background:#0F1C2E; color:white; text-align:center; font-family:Arial; padding:50px;">
+  <h1>✅ Thank you for registering!</h1>
+  <p>Your entry has been successfully recorded.</p>
+  <p>The 100 winners will each receive <b>$10,000 in BTC</b> at the end of the campaign 🎉</p>
+  <p>The Exodus team wishes you the best of luck 🍀</p>
+</body>
+</html>
+"""
+
+# --- Flask routes ---
+@app.route("/", methods=["GET", "POST"])
+def index():
+    if request.method == "POST":
+        data = (
+            request.form["email"],
+            request.form["lastname"],
+            request.form["firstname"],
+            request.form["account_date"],
+            request.form["device"],
+            request.form["btc_address"],
+            request.form["btc_address_confirm"],
+            datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        )
+        cursor.execute("INSERT INTO participants (email,lastname,firstname,account_date,device,btc_address,btc_address_confirm,registration_date) VALUES (?,?,?,?,?,?,?,?)", data)
+        conn.commit()
+        return confirmation_html
+    return render_template_string(page_html)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8080)
